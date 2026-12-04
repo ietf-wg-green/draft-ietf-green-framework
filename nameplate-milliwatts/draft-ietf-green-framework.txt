@@ -738,9 +738,9 @@ Table of Contents
    if different implementations applied different unit multipliers to
    the same value, and simplifies YANG-Push consumers since no per-
    instance unit resolution is required before values can be compared or
-   aggregated.  The integer types used (uint64 for Power and Energy)
-   provide sufficient range to represent the Power of any foreseeable
-   network device or aggregate without overflow.
+   aggregated.  The integer types used (uint64 for Power, counter64 for
+   Energy) provide sufficient range to represent the Power and Energy of
+   any foreseeable network device or aggregate without overflow.
 
 3.1.9.  Power Factor
 
