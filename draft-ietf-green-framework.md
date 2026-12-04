@@ -349,7 +349,7 @@ This reduces YANG-Push telemetry volume while maintaining accuracy transparency.
 
 The GREEN YANG data model {{PowerAndEnergy}} uses fixed units for all Power and Energy leaves, rather than a variable-scale approach.
 Power and Energy are reported per direction, received and provided, as unsigned values.
-Instantaneous Power received and provided, and the Power Cap, are expressed in milliwatts (mW), Nameplate Power in watts (W), and Energy received and provided in milliwatt-hours (mWh).
+Instantaneous Power received and provided, Nameplate Power, and the Power Cap are expressed in milliwatts (mW), and Energy received and provided in milliwatt-hours (mWh).
 This design eliminates a class of interoperability errors that would arise if different implementations applied different unit multipliers to the same value, and simplifies YANG-Push consumers since no per-instance unit resolution is required before values can be compared or aggregated.
 The integer types used (uint64 for Power and Energy) provide sufficient range to represent the Power of any foreseeable network device or aggregate without overflow.
 
@@ -692,7 +692,7 @@ For example, a chassis containing line cards, each containing ports and power su
 
 This design reduces telemetry volume, since components that share their parent's accuracy class need not transmit redundant accuracy metadata. Only components whose accuracy differs from their parent are required to report an explicit value.
 
-Power and Energy magnitudes do not use inheritance: the GREEN YANG data model uses fixed units (milliwatts for instantaneous Power received and provided and for the Power Cap, milliwatt-hours for Energy received and provided), so no per-instance scale factor needs to be propagated or resolved.
+Power and Energy magnitudes do not use inheritance: the GREEN YANG data model uses fixed units (milliwatts for instantaneous Power received and provided, Nameplate Power, and the Power Cap, milliwatt-hours for Energy received and provided), so no per-instance scale factor needs to be propagated or resolved.
 
 ## Telemetry Interval and Volume
 
