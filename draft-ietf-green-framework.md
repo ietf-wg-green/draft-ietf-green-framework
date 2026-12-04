@@ -200,7 +200,7 @@ The main elements in the framework are as follows:
 
 * (a), (d) Discovery and Inventory
 
-* (b) Expose monitored energy efficiency metrics from the Controller: The Controller exposes aggregated GREEN metrics to the EnMS. Reported data includes power consumption, energy counters, power state, and efficiency indicators, after Controller-level aggregation and normalization. Data is delivered via YANG-Push {{RFC8641}} subscriptions or retrieved via NETCONF/RESTCONF.
+* (b) Expose monitored energy efficiency metrics from the Controller: The Controller exposes aggregated GREEN metrics to the EnMS. Reported data includes power consumption, energy counters, power state, and efficiency indicators, after Controller-level aggregation and normalization. Data is delivered via YANG-Push {{RFC8641}} subscriptions or retrieved via NETCONF/RESTCONF. The Controller's data model can reuse the identities, types, and groupings of the "ietf-power-and-energy-types" YANG module {{PowerAndEnergy}}, so that the values exposed over (b) have the same definitions as those that the devices report over (e).
 
 * (c) Static Reference Data: power and energy reference values obtained from sources external to the managed network, such as manufacturer datasheets, equipment specifications, and energy efficiency certification records. This data is typically retrieved once at onboarding time or when new equipment is introduced, and cached for subsequent use. It does not require an EnMS and may be obtained prior to device deployment.
 
@@ -309,7 +309,7 @@ The purpose of this framework and YANG module is not to identify all certificati
 
 The accuracy hierarchy uses YANG `identityref` to allow vendor-specific extensions.
 Any implementation may derive a new identity from the base `accuracy-measured` identity to record vendor-specific calibration metadata; in this way, interoperability is preserved.
-The full identity hierarchy and encoding rules are defined in {{PowerAndEnergy}}.
+The full identity hierarchy is defined in the "ietf-power-and-energy-types" YANG module of {{PowerAndEnergy}}, from which a vendor-specific identity is derived.
 
 ### Hierarchical Data Model and Default Value Inheritance
 
@@ -686,7 +686,7 @@ Even device-centric use cases (autonomous operation) typically use controller-in
 
 ## Measurement Accuracy Inheritance
 
-The GREEN YANG data model {{PowerAndEnergy}} uses parent-inheritance for measurement accuracy: when a component does not explicitly report its data-source accuracy, the client determines the applicable accuracy by consulting the accuracy value reported by the parent Energy Object: following the "parent" leaf of the ietf-hardware component tree {{RFC8348}} towards the root, the first component that has an Energy Object. The Energy Object at the top of the tree has no parent and reports its accuracy explicitly {{PowerAndEnergy}}.
+The GREEN YANG data model {{PowerAndEnergy}} uses parent-inheritance for measurement accuracy: when a component does not explicitly report its data-source accuracy, the client determines the applicable accuracy by consulting the accuracy value reported by the parent Energy Object: following the "parent" leaf of the ietf-hardware component tree {{RFC8348}} towards the root, the first component that has an Energy Object. The Energy Object at the top of the tree has no parent and reports its accuracy explicitly {{PowerAndEnergy}}. This inheritance is the default of the device data model; the accuracy grouping of the "ietf-power-and-energy-types" YANG module defines no default, so that a module that reuses it, such as a Controller-side module, can set its own.
 
 For example, a chassis containing line cards, each containing ports and power supply units. Each component in that tree has a "parent" leaf that identifies its containing component. Accuracy inheritance follows this same parent-child relationship: a line card that does not report its own accuracy inherits the accuracy reported by the chassis that contains it.
 
