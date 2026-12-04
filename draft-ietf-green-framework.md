@@ -351,7 +351,7 @@ The GREEN YANG data model {{PowerAndEnergy}} uses fixed units for all Power and 
 Power and Energy are reported per direction, received and provided, as unsigned values.
 Instantaneous Power received and provided, Nameplate Power, and the Power Cap are expressed in milliwatts (mW), and Energy received and provided in milliwatt-hours (mWh).
 This design eliminates a class of interoperability errors that would arise if different implementations applied different unit multipliers to the same value, and simplifies YANG-Push consumers since no per-instance unit resolution is required before values can be compared or aggregated.
-The integer types used (uint64 for Power and Energy) provide sufficient range to represent the Power of any foreseeable network device or aggregate without overflow.
+The integer types used (uint64 for Power, counter64 for Energy) provide sufficient range to represent the Power and Energy of any foreseeable network device or aggregate without overflow.
 
 ### Power Factor
 
