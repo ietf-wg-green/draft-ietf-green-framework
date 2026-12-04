@@ -262,7 +262,7 @@ Following the YANG-Push approach, several parameters from EMAN {{?RFC7460}} are 
 - eoEnergyMaxConsumed/eoEnergyMaxProduced: Devices do not store energy time series; controllers handle historical data.
 - Energy collection parameters table: Replaced by YANG-Push subscription configuration.
 
-Each YANG-Push notification carries the time at which it was generated {{?RFC8639}}. The Energy counters of {{PowerAndEnergy}} are cumulative since their last reset, so the Energy received or provided over an interval is the difference between two counter values, each taken with its notification time. A counter that decreases indicates a reset, for example after a reboot; the Energy for that interval cannot be computed from the counters alone.
+Each YANG-Push notification carries the time at which it was generated {{?RFC8639}}. The Energy counters of {{PowerAndEnergy}} are cumulative, so the Energy received or provided over an interval is the difference between two counter values, each taken with its notification time. The discontinuity-time leaf of {{PowerAndEnergy}} gives the time of the most recent discontinuity of these counters, for example after a reboot or a reset of the Energy measurement: if it changes between two counter values, their difference is not the Energy of that interval.
 
 ### Controller vs. Device Initiated
 
