@@ -5,7 +5,7 @@
 GREEN                                                          B. Claise
 Internet-Draft                                   Everything OPS & Arrcus
 Intended status: Informational                              L. Contreras
-Expires: 6 May 2027                                           Telefonica
+Expires: 7 June 2027                                          Telefonica
                                                              J. Lindblad
                                                              All For Eco
                                                               M. Palmero
@@ -14,7 +14,7 @@ Expires: 6 May 2027                                           Telefonica
                                                                   Orange
                                                                    Q. Wu
                                                                   Huawei
-                                                         2 November 2026
+                                                         4 December 2026
 
 
                Framework for Energy Efficiency Management
@@ -69,7 +69,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 May 2027.
+   This Internet-Draft will expire on 7 June 2027.
 
 Copyright Notice
 
@@ -731,12 +731,12 @@ Table of Contents
    The GREEN YANG data model [PowerAndEnergy] uses fixed units for all
    Power and Energy leaves, rather than a variable-scale approach.
    Power and Energy are reported per direction, received and provided,
-   as unsigned values.  Instantaneous Power received and provided, and
-   the Power Cap, are expressed in milliwatts (mW), Nameplate Power in
-   watts (W), and Energy received and provided in milliwatt-hours (mWh).
-   This design eliminates a class of interoperability errors that would
-   arise if different implementations applied different unit multipliers
-   to the same value, and simplifies YANG-Push consumers since no per-
+   as unsigned values.  Instantaneous Power received and provided,
+   Nameplate Power, and the Power Cap are expressed in milliwatts (mW),
+   and Energy received and provided in milliwatt-hours (mWh).  This
+   design eliminates a class of interoperability errors that would arise
+   if different implementations applied different unit multipliers to
+   the same value, and simplifies YANG-Push consumers since no per-
    instance unit resolution is required before values can be compared or
    aggregated.  The integer types used (uint64 for Power and Energy)
    provide sufficient range to represent the Power of any foreseeable
@@ -847,7 +847,7 @@ Table of Contents
                                 |
       +--------------+   +----------------+   +---------------+
       |              |   |                |   |               |
-      | Power Supply |###|     Meter      |###| Legacy Device |
+      | Power Supply |~~~|     Meter      |~~~| Legacy Device |
       |              |   |                |   |               |
       +--------------+   +----------------+   +---------------+
 
@@ -891,7 +891,7 @@ Table of Contents
                                  |                 |   |   v
     +--------------+   +----------------+   +------------------+
     |              |   |                |   |                  |
-    | Power Supply |###|     Meter      |###| Device/Component |
+    | Power Supply |~~~|     Meter      |~~~| Device/Component |
     |              |   |                |   |                  |
     +--------------+   +----------------+   +------------------+
 
@@ -939,7 +939,7 @@ Table of Contents
                 |   |   v                    |   |   v
               +--------------+            +----------------+
               |              |            |                |
-              | Device       |############| PoE End Point  |
+              | Device       |~~~~~~~~~~~~| PoE End Point  |
               | (switch)     |            |                |
               |              |            |                |
               +--------------+            +----------------+
@@ -966,53 +966,53 @@ Table of Contents
    This covers the example of a smart PDU that provides energy to a
    series of routers in a rack.
 
-  +--------------------------------------------------------------------+
-  |                                                                    |
-  |              (3) Energy Management System (EnMS)                   |
-  |                                                                    |
-  +--------------------------------------------------------------------+
-    ^                  ^
-    | (a)              | (b)
-    | Inventory of     | Monitor       +- (c)
-    | identity and     | Energy        |
-    | Capability       | Efficiency    | DataSheets/DataBase
-    |                  |               | and/or via (g),
-    |                  |               | Metadata and other
-    |                  |               | device, component and
-    |                  |               | network related
-    |                  |               | information
-    |                  |               v
-  +--------------------------------------------------------------------+
-  |                                                                    |
-  |       (2) Controller (collection, compute and aggregate)           |
-  |                                                                    |
-  +--------------------------------------------------------------------+
-                ^   ^   ^                     ^   ^   ^
-                |   |   |                     |   |   |
-               (d) (e) (f)                   (d) (e) (f) ... N
-                |   |   |                     |   |   |
-                |   |   v                     |   |   v
-              +--------------+            +--------------------+
-              |              |            |                    |
-              | Power Supply |############| Device/Component 1 |
-              | (Smart PDU)  |  #         |                    |
-              |              |  #         +--------------------+
-              +--------------+  #
-                                #
-                                #         +--------------------+
-                                #         |                    |
-                                ##########| Device/Component 2 |
-                                   #      |                    |
-                                   #      +--------------------+
-                                   #
-                                   #      +--------------------+
-                                   #      |                    |
-                                   #######| Device/Component N |
-                                          |                    |
-                                          +--------------------+
+   +------------------------------------------------------------------+
+   |                                                                  |
+   |              (3) Energy Management System (EnMS)                 |
+   |                                                                  |
+   +------------------------------------------------------------------+
+     ^                  ^
+     | (a)              | (b)
+     | Inventory of     | Monitor       +- (c)
+     | identity and     | Energy        |
+     | Capability       | Efficiency    | DataSheets/DataBase
+     |                  |               | and/or via (g),
+     |                  |               | Metadata and other
+     |                  |               | device, component and
+     |                  |               | network related
+     |                  |               | information
+     |                  |               v
+   +-----------------------------------------------------------------+
+   |                                                                 |
+   |       (2) Controller (collection, compute and aggregate)        |
+   |                                                                 |
+   +-----------------------------------------------------------------+
+                 ^   ^   ^                     ^   ^   ^
+                 |   |   |                     |   |   |
+                (d) (e) (f)                   (d) (e) (f) ... N
+                 |   |   |                     |   |   |
+                 |   |   v                     |   |   v
+               +--------------+            +--------------------+
+               |              |            |                    |
+               | Power Supply |~~~~~~~~~~~~| Device/Component 1 |
+               | (Smart PDU)  |  ~         |                    |
+               |              |  ~         +--------------------+
+               +--------------+  ~
+                                 ~
+                                 ~         +--------------------+
+                                 ~         |                    |
+                                 ~~~~~~~~~~| Device/Component 2 |
+                                    ~      |                    |
+                                    ~      +--------------------+
+                                    ~
+                                    ~      +--------------------+
+                                    ~      |                    |
+                                    ~~~~~~~| Device/Component N |
+                                           |                    |
+                                           +--------------------+
 
-       Figure 6: Reference Model Example: Single Power Supply with
-                             Multiple Devices
+        Figure 6: Reference Model Example: Single Power Supply with
+                              Multiple Devices
 
 3.2.6.  Multiple Power Supplies with Single Device
 
@@ -1060,7 +1060,7 @@ Table of Contents
        |   |   v                |   |   v                 |   |   v
     +----------------+      +------------------+      +----------------+
     |                |      |                  |      |                |
-    | Power Supply 1 |######| Device/Component |######| Power Supply 2 |
+    | Power Supply 1 |~~~~~~| Device/Component |~~~~~~| Power Supply 2 |
     |                |      |                  |      |                |
     +----------------+      +------------------+      +----------------+
 
@@ -1577,9 +1577,9 @@ Table of Contents
 
    Power and Energy magnitudes do not use inheritance: the GREEN YANG
    data model uses fixed units (milliwatts for instantaneous Power
-   received and provided and for the Power Cap, milliwatt-hours for
-   Energy received and provided), so no per-instance scale factor needs
-   to be propagated or resolved.
+   received and provided, Nameplate Power, and the Power Cap, milliwatt-
+   hours for Energy received and provided), so no per-instance scale
+   factor needs to be propagated or resolved.
 
 6.2.  Telemetry Interval and Volume
 
@@ -1698,9 +1698,9 @@ Table of Contents
               Claise, B., Warnke, N., Rahman, R., Chen, G., and G.
               Woodward, "A YANG Data Model for Power State Capability
               Discovery", Work in Progress, Internet-Draft, draft-
-              claise-green-capability-discovery-03, 27 October 2026,
+              claise-green-capability-discovery-05, 26 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-claise-green-
-              capability-discovery-03>.
+              capability-discovery-05>.
 
    [GreenTerminology]
               Chen, G., Boucadair, M., Wu, Q., Contreras, L. M., and M.
@@ -1718,8 +1718,8 @@ Table of Contents
               2026, <https://datatracker.ietf.org/doc/html/draft-ietf-
               green-use-cases-02>.
 
-   [PetraApi] Rodriguez-Natal, A., Contreras, L. M., Palmero, M. P.,
-              Lindblad, J., and A. G. Sánchez, "Path Energy Traffic
+   [PetraApi] Rodriguez-Natal, A., Contreras, L. M., Palmero, M.,
+              Lindblad, J., and A. Gallego Sanchez, "Path Energy Traffic
               Ratio API (PETRA)", Work in Progress, Internet-Draft,
               draft-petra-green-api-05, 31 October 2026,
               <https://datatracker.ietf.org/doc/html/draft-petra-green-
@@ -1728,9 +1728,9 @@ Table of Contents
    [PowerAndEnergy]
               Claise, B., Chen, G., Palmero, M. P., and J. Lindblad,
               "Power and Energy YANG Module", Work in Progress,
-              Internet-Draft, draft-ietf-green-power-and-energy-yang-05,
-              2 November 2026, <https://datatracker.ietf.org/doc/html/
-              draft-ietf-green-power-and-energy-yang-05>.
+              Internet-Draft, draft-ietf-green-power-and-energy-yang-06,
+              15 November 2026, <https://datatracker.ietf.org/doc/html/
+              draft-ietf-green-power-and-energy-yang-06>.
 
    [RFC7326]  Parello, J., Claise, B., Schoening, B., and J. Quittek,
               "Energy Management Framework", RFC 7326,
