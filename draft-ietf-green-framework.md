@@ -486,7 +486,7 @@ An Energy Object supports a set of Power States, its Power State Set.
 
 A Power State describes a condition or mode of a device or component. While Power States are typically used for control, they may be used for monitoring only.
 
-A device or component is expected to support at least one set of Power States consisting of at least two states: an on state and an off state.
+A device or component whose Power State can be controlled is expected to support at least one set of Power States consisting of at least two states: an on state and an off state. A Component that cannot be turned off independently of its parent Component supports only the Power States it can actually enter, and is off only when its parent is off.
 
 The semantics of a Power State are specified by:
 
